@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIFA 2026 Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-left"></div>
+  <div class="bg-orb bg-orb-right"></div>
+
+  <main class="app-shell">
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">FIFA 2026 Predictor</p>
+        <h1>Predictions for every match, in one clean view.</h1>
+        <p class="hero-copy">
+          A simple dashboard for the exported predictions CSV. Browse each match,
+          see the model scoreline, and compare it with the actual result where available.
+        </p>
+      </div>
+
+      <div class="hero-metrics" id="summaryCards"></div>
+    </section>
+
+    <section class="toolbar-card">
+      <div class="search-wrap">
+        <label class="field-label" for="searchInput">Search teams</label>
+        <input id="searchInput" type="search" placeholder="Search by home or away team" />
+      </div>
+
+      <div class="filter-group" role="tablist" aria-label="Match filters">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="played" type="button">Played</button>
+        <button class="filter-btn" data-filter="upcoming" type="button">Upcoming</button>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Match List</p>
+          <h2>Predictions by fixture</h2>
+        </div>
+        <p class="section-note" id="matchCount"></p>
+      </div>
+
+      <div class="matches-grid" id="matchesGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        No matches match the current search and filter.
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

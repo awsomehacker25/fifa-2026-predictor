@@ -103,6 +103,17 @@ begins June 28), just append the new fixtures to `data/results.csv` with
 ratings baked in. For best accuracy, periodically rerun `train.py` on
 updated results so Elo ratings reflect each round's outcomes.
 
+## Frontend
+
+A lightweight browser dashboard is included for the exported predictions in
+`predictions_2026_all_matches.csv`.
+
+```bash
+python serve_frontend.py
+```
+
+Then open `http://localhost:8000` to browse the matches in a cleaner UI.
+
 ## Honest limitations
 
 - It has no notion of injuries, suspensions, tactics, or which players are
