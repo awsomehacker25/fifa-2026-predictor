@@ -47,21 +47,32 @@ to play, not the whole tournament from scratch.
 
 ## How good is it?
 
-Trained on everything before June 23, 2024, tested on every international
-match since (2,036 games, including this World Cup so far):
+The model is deliberately **frozen at the eve of the tournament** (June 11,
+2026) so it can't cheat:
 
-| Model | Accuracy |
+- **Train** = every international match before June 11, 2024 (the "rest").
+- **Test** = the 2 years immediately before the World Cup, June 11 2024 →
+  June 11 2026 — a pure out-of-sample holdout the model never trains on.
+- Elo ratings and recent-form features are also frozen at June 11, 2026 —
+  the model that predicts match 1 of the tournament has the exact same
+  information as the model that predicts the final.
+
+Results:
+
+| Check | Accuracy |
 |---|---|
-| Always pick the home team | 47.8% |
-| Simple Elo-difference rule | 58.2% |
-| **This model (Gradient Boosting)** | **60.2%** |
+| Always pick the home team | 48.0% |
+| Simple Elo-difference rule | 58.5% |
+| **Model, on the 2-year pre-WC holdout** | **60.6%** |
+| **Model, on the actual 2026 World Cup games played so far** | **61.4%** |
 
-For context, predicting football results is genuinely hard — even
-well-resourced betting markets land somewhere in the 50-55% range on
-match-winner accuracy, so 60% on held-out data is a solid, honest result, not
-an extraordinary one. Treat the probabilities as informed estimates, not
-certainties — that's exactly why draws and upsets still show up with
-real probability mass below.
+That last row is the real test: a model that has never seen a single 2026
+result, asked to call all 44 group-stage matches played so far, got 61.4%
+right. For context, even well-resourced betting markets land around 50-55%
+on match-winner accuracy, so this is a solid, honest result — not an
+extraordinary one. Treat the probabilities as informed estimates, not
+certainties; that's exactly why draws and upsets still show up with real
+probability mass in the table.
 
 ## Files
 
@@ -72,8 +83,9 @@ real probability mass below.
   already-scheduled 2026 World Cup fixture
 - `model_bundle.joblib` — the trained model (classifier, goal models, Elo
   ratings table)
-- `predictions_2026_remaining_group_stage.csv` — predictions for the 28
-  group-stage matches left to play (June 23–27, 2026)
+- `predictions_2026_all_matches.csv` — predictions for every named-team 2026
+  World Cup match from kickoff (June 11) through the end of the group stage,
+  including a `correct` column comparing to actual results where played
 - `data/` — the underlying historical datasets
 
 ## Re-running it / extending it
