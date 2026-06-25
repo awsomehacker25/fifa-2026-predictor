@@ -13,7 +13,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "June 29",
     venue: "Houston Stadium, Houston",
     home: { type: "group", group: "E", position: 1 },
-    away: { type: "third_place", groups: [["A", "B", "C", "D", "F"]] },
+    away: { type: "third_place", groups: ["A", "B", "C", "D", "F"] },
   },
   {
     matchNumber: 75,
@@ -29,7 +29,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "June 29",
     venue: "Monterrey Stadium, Monterrey",
     home: { type: "group", group: "C", position: 1 },
-    away: { type: "group", group: "H", position: 2 },
+    away: { type: "group", group: "F", position: 2 },
   },
   {
     matchNumber: 77,
@@ -37,7 +37,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "June 30",
     venue: "Dallas Stadium, Arlington",
     home: { type: "group", group: "I", position: 1 },
-    away: { type: "third_place", groups: [["C", "D", "F", "G", "H"]] },
+    away: { type: "third_place", groups: ["C", "D", "F", "G", "H"] },
   },
   {
     matchNumber: 78,
@@ -53,7 +53,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "June 30",
     venue: "Mexico City Stadium, Mexico City",
     home: { type: "group", group: "A", position: 1 },
-    away: { type: "third_place", groups: [["C", "E", "F", "H", "I"]] },
+    away: { type: "third_place", groups: ["C", "E", "F", "H", "I"] },
   },
   {
     matchNumber: 80,
@@ -61,7 +61,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "July 1",
     venue: "Mexico City Stadium, Mexico City",
     home: { type: "group", group: "L", position: 1 },
-    away: { type: "third_place", groups: [["E", "H", "I", "J", "K"]] },
+    away: { type: "third_place", groups: ["E", "H", "I", "J", "K"] },
   },
   {
     matchNumber: 81,
@@ -69,7 +69,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "July 1",
     venue: "Seattle Stadium, Seattle",
     home: { type: "group", group: "D", position: 1 },
-    away: { type: "third_place", groups: [["B", "E", "F", "I", "J"]] },
+    away: { type: "third_place", groups: ["B", "E", "F", "I", "J"] },
   },
   {
     matchNumber: 82,
@@ -77,7 +77,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "July 1",
     venue: "Atlanta Stadium, Atlanta",
     home: { type: "group", group: "G", position: 1 },
-    away: { type: "third_place", groups: [["A", "E", "H", "I", "J"]] },
+    away: { type: "third_place", groups: ["A", "E", "H", "I", "J"] },
   },
   {
     matchNumber: 83,
@@ -101,7 +101,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "July 2",
     venue: "Toronto Stadium, Toronto",
     home: { type: "group", group: "B", position: 1 },
-    away: { type: "third_place", groups: [["E", "F", "G", "I", "J"]] },
+    away: { type: "third_place", groups: ["E", "F", "G", "I", "J"] },
   },
   {
     matchNumber: 86,
@@ -117,7 +117,7 @@ const ROUND_OF_32_TEMPLATE = [
     dateLabel: "July 3",
     venue: "Dallas Stadium, Arlington",
     home: { type: "group", group: "K", position: 1 },
-    away: { type: "third_place", groups: [["D", "E", "I", "J", "L"]] },
+    away: { type: "third_place", groups: ["D", "E", "I", "J", "L"] },
   },
   {
     matchNumber: 88,
@@ -126,7 +126,7 @@ const ROUND_OF_32_TEMPLATE = [
     venue: "Miami Stadium, Miami Gardens",
     home: { type: "group", group: "D", position: 2 },
     away: { type: "group", group: "G", position: 2 },
-  }
+  },
 ];
 
 const state = {
@@ -212,22 +212,13 @@ function getQualifiedThirdPlaceGroups(thirdPlaceRanking) {
 }
 
 /**
- * Dynamically resolves assignments for third-place spots based on the 8 qualified groups.
- * This satisfies all 495 permutations by checking available options sequentially.
- */
-/**
- * Programmatic Engine for all 495 FIFA Annex C Combinations
- * Allocates 3rd-placed qualifiers to specific knockout slots deterministically.
+ * Programmatic Allocation Engine for all 495 FIFA Combinations
  */
 function resolveThirdPlaceMatches(matchNumber, allowedGroups, qualifiedGroupsSet) {
-  // Ensure the tracking registry exists on this evaluation cycle
   if (!globalThis._fifaAllocations) {
     globalThis._fifaAllocations = {};
-    
-    // Get the sorted array of all 8 qualified groups
     const qualifiedArray = Array.from(qualifiedGroupsSet).sort();
     
-    // Define the sequence of group winner match slots that accept a 3rd place team
     const targetMatches = [
       { id: 74, allowed: ["A", "B", "C", "D", "F"] },
       { id: 77, allowed: ["C", "D", "F", "G", "H"] },
@@ -241,17 +232,12 @@ function resolveThirdPlaceMatches(matchNumber, allowedGroups, qualifiedGroupsSet
 
     const availableQualifiers = [...qualifiedArray];
 
-    // Compute the stable marriage allocation logic for the active 8 groups
     for (const slot of targetMatches) {
-      // Find the first available group that satisfies this specific match's eligibility pool
       const matchedGroup = slot.allowed.find(group => availableQualifiers.includes(group));
-      
       if (matchedGroup) {
         globalThis._fifaAllocations[slot.id] = matchedGroup;
-        // Remove the assigned team from the pool so it cannot be double-booked
         availableQualifiers.splice(availableQualifiers.indexOf(matchedGroup), 1);
       } else {
-        // Fallback option using the next remaining unassigned group
         const fallbackGroup = availableQualifiers.shift();
         if (fallbackGroup) {
           globalThis._fifaAllocations[slot.id] = fallbackGroup;
@@ -259,13 +245,11 @@ function resolveThirdPlaceMatches(matchNumber, allowedGroups, qualifiedGroupsSet
       }
     }
   }
-
   return globalThis._fifaAllocations[matchNumber] || null;
 }
 
 function buildGroupsMap(standingsData) {
   const groups = {};
-  
   if (!Array.isArray(standingsData)) return groups;
 
   for (const tableObj of standingsData) {
@@ -289,7 +273,6 @@ function buildGroupsMap(standingsData) {
   for (const rowsInGroup of Object.values(groups)) {
     rowsInGroup.sort(compareStandings);
   }
-
   return groups;
 }
 
@@ -339,8 +322,6 @@ function resolveSource(matchNumber, source, standingsByGroup, qualifiedThirdPlac
 
   if (source.type === "third_place") {
     const allowedGroups = source.groups || [];
-    
-    // Dynamically look up which exact group gets routed to this match slot
     const assignedGroupName = resolveThirdPlaceMatches(matchNumber, allowedGroups, qualifiedThirdPlaceGroups);
     
     if (assignedGroupName) {
@@ -421,7 +402,6 @@ function renderGroupCard(groupName, rows, qualifiedThirdPlaceGroups) {
     </div>
     <div class="standings-list">${rowsMarkup}</div>
   `;
-
   return card;
 }
 
@@ -475,9 +455,7 @@ function renderBracketCard(slot, standingsByGroup, qualifiedThirdPlaceGroups, th
 }
 
 function renderBracket(slots, standingsByGroup, qualifiedThirdPlaceGroups, thirdPlaceRanking) {
-  // CRITICAL: Wipe out the assignment registry cache before evaluating the tournament bracket
-  globalThis._fifaAllocations = null;
-  
+  globalThis._fifaAllocations = null; // Clear allocation mapping on each update cycle
   const rendered = slots.map((slot) => renderBracketCard(slot, standingsByGroup, qualifiedThirdPlaceGroups, thirdPlaceRanking));
   if (bracketGrid) bracketGrid.replaceChildren(...rendered.map((item) => item.card));
   return rendered;
