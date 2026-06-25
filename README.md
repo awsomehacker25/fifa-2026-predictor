@@ -1,126 +1,104 @@
 # FIFA World Cup 2026 Match Predictor
 
-A from-scratch AI model that predicts FIFA World Cup match outcomes, trained on
-real historical international football data.
+A compact machine-learning project that predicts FIFA World Cup match outcomes from historical international results and exports the forecasts to a CSV and browser dashboard.
 
-## A note on the source data
+## Overview
 
-The link you sent (`abecklas/fifa-world-cup` on Kaggle) only covers
-**1930–2014** and isn't reachable from this sandbox (no Kaggle network
-access here). I used the same underlying data plus a continuously-updated
-superset instead:
+This repository trains a frozen pre-tournament model, scores the scheduled 2026 World Cup fixtures, and serves the results in a simple frontend. The model is built from team-level historical performance rather than player-level scouting or betting data, so the output is best read as informed probability estimates rather than certainties.
 
-- `data/WorldCupMatches.csv` / `WorldCups.csv` — the actual Kaggle dataset
-  content (1930-2014), pulled from a public GitHub mirror.
-- `data/results.csv` — **all international matches, 1872 to present**
-  (`martj42/international_results` on GitHub), which also already contains
-  every 2026 World Cup fixture — played and still-to-be-played. This is the
-  file the model actually trains and predicts on, since it's far richer and
-  current.
+## What’s included
 
-Also: the 2026 World Cup is **already underway** (it kicked off June 11 and
-runs to July 19, 2026), so "predicting matches" mostly means the games left
-to play, not the whole tournament from scratch.
+- Historical feature engineering and Elo ratings in [elo.py](elo.py)
+- Model training and evaluation in [train.py](train.py)
+- Tournament predictions export in [predict.py](predict.py)
+- A saved model bundle in [model_bundle.joblib](model_bundle.joblib)
+- The generated predictions file in [predictions_2026_all_matches.csv](predictions_2026_all_matches.csv)
+- A lightweight browser dashboard in [index.html](index.html), [app.js](app.js), and [styles.css](styles.css)
+- Source data under [data/](data)
 
-## How the model works
+## Data sources
 
-1. **Elo ratings (`elo.py`)** — every team gets a rating starting at 1500.
-   After each historical match the winner's rating goes up and the loser's
-   goes down, by an amount that depends on:
-   - how big the score margin was,
-   - how big a deal the competition was (World Cup matches move ratings far
-     more than a friendly),
-   - home advantage (+100 points unless the match is at a neutral venue).
-   This is the same scheme eloratings.net uses, computed match-by-match
-   across 49,000+ games from 1872 to last week.
+The main training and prediction source is [data/results.csv](data/results.csv), which contains a long history of international matches and the 2026 World Cup fixtures. The repository also includes [data/WorldCupMatches.csv](data/WorldCupMatches.csv) and [data/WorldCups.csv](data/WorldCups.csv) for the World Cup-specific historical subset.
 
-2. **Recent-form features** — each team's average goals scored/conceded over
-   its last 10 matches at the time of the game.
+## How it works
 
-3. **Classifier (`train.py`)** — a Gradient Boosted Trees model
-   (scikit-learn) trained on Elo difference + home advantage + recent form to
-   predict Win / Draw / Loss probabilities.
+1. [elo.py](elo.py) builds Elo ratings for every team from match history. Ratings start at 1500 and move after each match based on the score margin, match importance, and whether the game was played on neutral ground.
+2. [train.py](train.py) creates match features such as Elo difference, neutral-ground flag, and recent form. It then trains:
+   - a Gradient Boosting classifier for win/draw/loss probabilities
+   - two Poisson regression models for expected goals
+3. [predict.py](predict.py) loads the saved bundle and scores every 2026 World Cup fixture, then writes the results to [predictions_2026_all_matches.csv](predictions_2026_all_matches.csv).
+4. The frontend reads that CSV directly in the browser and provides search, filtering, probability bars, and side-by-side predicted vs actual results where available.
 
-4. **Poisson goal models** — two more models predict *expected goals* for
-   each side, so the output isn't just "England favored" but also a
-   plausible scoreline like 2.9 – 0.6.
+## Setup
 
-## How good is it?
-
-The model is deliberately **frozen at the eve of the tournament** (June 11,
-2026) so it can't cheat:
-
-- **Train** = every international match before June 11, 2024 (the "rest").
-- **Test** = the 2 years immediately before the World Cup, June 11 2024 →
-  June 11 2026 — a pure out-of-sample holdout the model never trains on.
-- Elo ratings and recent-form features are also frozen at June 11, 2026 —
-  the model that predicts match 1 of the tournament has the exact same
-  information as the model that predicts the final.
-
-Results:
-
-| Check | Accuracy |
-|---|---|
-| Always pick the home team | 48.0% |
-| Simple Elo-difference rule | 58.5% |
-| **Model, on the 2-year pre-WC holdout** | **60.6%** |
-| **Model, on the actual 2026 World Cup games played so far** | **61.4%** |
-
-That last row is the real test: a model that has never seen a single 2026
-result, asked to call all 44 group-stage matches played so far, got 61.4%
-right. For context, even well-resourced betting markets land around 50-55%
-on match-winner accuracy, so this is a solid, honest result — not an
-extraordinary one. Treat the probabilities as informed estimates, not
-certainties; that's exactly why draws and upsets still show up with real
-probability mass in the table.
-
-## Files
-
-- `elo.py` — Elo rating engine
-- `train.py` — builds features, trains the classifier + Poisson goal models,
-  evaluates them, saves `model_bundle.joblib`
-- `predict.py` — loads the saved model and scores every remaining,
-  already-scheduled 2026 World Cup fixture
-- `model_bundle.joblib` — the trained model (classifier, goal models, Elo
-  ratings table)
-- `predictions_2026_all_matches.csv` — predictions for every named-team 2026
-  World Cup match from kickoff (June 11) through the end of the group stage,
-  including a `correct` column comparing to actual results where played
-- `data/` — the underlying historical datasets
-
-## Re-running it / extending it
+This project does not include a `requirements.txt`, so install the Python dependencies manually:
 
 ```bash
 pip install pandas numpy scikit-learn joblib
-python train.py     # retrain on current data
-python predict.py   # re-score upcoming fixtures
 ```
 
-To predict knockout-round matches once the bracket is set (Round of 32
-begins June 28), just append the new fixtures to `data/results.csv` with
-`NaN` scores (same format as the World Cup rows already there) and rerun
-`predict.py` — no retraining needed, the saved model already has Elo
-ratings baked in. For best accuracy, periodically rerun `train.py` on
-updated results so Elo ratings reflect each round's outcomes.
+If you want to run the dashboard, you only need a local HTTP server. No additional frontend build step is required.
 
-## Frontend
+## Rebuild the model
 
-A lightweight browser dashboard is included for the exported predictions in
-`predictions_2026_all_matches.csv`.
+Run the training script to regenerate [model_bundle.joblib](model_bundle.joblib):
+
+```bash
+python train.py
+```
+
+The script prints the train/test split, holdout metrics, and the top pre-tournament Elo ratings before saving the model bundle.
+
+## Generate predictions
+
+After training, score the tournament fixtures and rewrite the predictions CSV:
+
+```bash
+python predict.py
+```
+
+This produces [predictions_2026_all_matches.csv](predictions_2026_all_matches.csv), including:
+
+- predicted win/draw/loss probabilities
+- expected goals for each side
+- actual score and correctness flags for matches that have already been played
+
+## View the dashboard
+
+Start the local server and open the browser dashboard:
 
 ```bash
 python serve_frontend.py
 ```
 
-Then open `http://localhost:8000` to browse the matches in a cleaner UI.
+Then browse to `http://localhost:8000`. The page loads [predictions_2026_all_matches.csv](predictions_2026_all_matches.csv) directly, so the dashboard must be served over HTTP rather than opened as a plain file.
 
-## Honest limitations
+## Project structure
 
-- It has no notion of injuries, suspensions, tactics, or which players are
-  actually selected for the 2026 squads — it only knows team-level history.
-- Home advantage at a neutral-venue, three-host tournament is fuzzier than
-  the model's simple neutral/non-neutral flag — e.g. Mexico, the US, and
-  Canada get a real crowd/altitude/travel edge in their own pools that this
-  doesn't fully capture.
-- Knockout-stage matchups can't be predicted yet because the bracket isn't
-  finalized until the group stage ends.
+```text
+.
+├── elo.py
+├── train.py
+├── predict.py
+├── serve_frontend.py
+├── index.html
+├── app.js
+├── styles.css
+├── model_bundle.joblib
+├── predictions_2026_all_matches.csv
+└── data/
+    ├── results.csv
+    ├── WorldCupMatches.csv
+    └── WorldCups.csv
+```
+
+## Limitations
+
+- The model only uses team-level historical data. It does not know about injuries, suspensions, lineups, or tactics.
+- Neutral-site home advantage is approximate, especially in a tournament hosted across multiple countries.
+- Knockout predictions depend on the fixtures that are actually scheduled in `data/results.csv`.
+
+## Notes
+
+- [serve_frontend.py](serve_frontend.py) serves the repository root on `http://localhost:8000` and opens the browser automatically.
+- If you update the source match data, rerun [train.py](train.py) before [predict.py](predict.py) so the saved Elo ratings and feature snapshots stay aligned.
