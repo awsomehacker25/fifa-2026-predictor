@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIFA 2026 Round of 32 Bracket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bracket-page">
+  <div class="bg-orb bg-orb-left"></div>
+  <div class="bg-orb bg-orb-right"></div>
+
+  <main class="app-shell bracket-shell">
+    <section class="hero-card bracket-hero">
+      <div>
+        <p class="eyebrow">FIFA World Cup 2026</p>
+        <h1>Round of 32 bracket, built from current group standings.</h1>
+        <p class="hero-copy">
+          Live group standings are fetched and mapped into the
+          2026 knockout schedule.
+        </p>
+        <div class="hero-actions">
+          <a class="page-switch" href="index.html">Back to predictions</a>
+          <button class="action-btn primary" id="refreshButton" type="button">Refresh data</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-card" id="statusCard">
+      <div>
+        <p class="eyebrow">Current view</p>
+        <h2>2026 World Cup group standings to knockout bracket</h2>
+      </div>
+      <p class="section-note" id="statusText">Loading tournament data…</p>
+    </section>
+
+    <section class="metric-row" id="summaryMetrics"></section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Group tables</p>
+          <h2>Standings by group</h2>
+        </div>
+        <p class="section-note">Top two qualify automatically; the best eight third-place teams advance.</p>
+      </div>
+
+      <div class="groups-grid" id="groupsGrid"></div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Third-place ranking</p>
+          <h2>Best eight qualifiers</h2>
+        </div>
+        <p class="section-note">Sorted by points, goal difference, and goals scored.</p>
+      </div>
+
+      <div class="third-place-grid" id="thirdPlaceGrid"></div>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Round of 32</p>
+          <h2>Official knockout slots</h2>
+        </div>
+        <p class="section-note">These fixtures follow the published 2026 match schedule.</p>
+      </div>
+
+      <div class="bracket-grid" id="bracketGrid"></div>
+    </section>
+  </main>
+
+  <script src="bracket.js"></script>
+</body>
+</html>
