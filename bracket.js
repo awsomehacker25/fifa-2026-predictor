@@ -1,23 +1,23 @@
 const masterBracketTrack = [
-  // --- ROUND OF 32: LEFT BRANCH (Matches 73-80) ---
-  { matchNumber: 73, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "A", position: 2 }, away: { type: "group", group: "B", position: 2 } },
-  { matchNumber: 74, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "E", position: 1 }, away: { type: "third_place", groups: ["A", "B", "C", "D", "F"] } },
-  { matchNumber: 75, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "F", position: 1 }, away: { type: "group", group: "C", position: 2 } },
-  { matchNumber: 76, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "C", position: 1 }, away: { type: "group", group: "F", position: 2 } },
-  { matchNumber: 77, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "I", position: 1 }, away: { type: "third_place", groups: ["C", "D", "F", "G", "H"] } },
-  { matchNumber: 78, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "E", position: 2 }, away: { type: "group", group: "I", position: 2 } },
-  { matchNumber: 79, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "A", position: 1 }, away: { type: "third_place", groups: ["C", "E", "F", "H", "I"] } },
-  { matchNumber: 80, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "L", position: 1 }, away: { type: "third_place", groups: ["E", "H", "I", "J", "K"] } },
+  // --- ROUND OF 32: LEFT BRANCH ---
+{ matchNumber: 73, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "A", position: 2 }, away: { type: "group", group: "B", position: 2 } },
+{ matchNumber: 74, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "E", position: 1 }, away: { type: "group", group: "D", position: 3 } }, // Paraguay
+{ matchNumber: 75, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "F", position: 1 }, away: { type: "group", group: "C", position: 2 } },
+{ matchNumber: 76, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "C", position: 1 }, away: { type: "group", group: "F", position: 2 } },
+{ matchNumber: 77, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "I", position: 1 }, away: { type: "group", group: "G", position: 3 } }, // Sweden
+{ matchNumber: 78, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "E", position: 2 }, away: { type: "group", group: "I", position: 2 } },
+{ matchNumber: 79, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "A", position: 1 }, away: { type: "group", group: "L", position: 3 } }, // Ecuador
+{ matchNumber: 80, stage: "R32", side: "left", containerId: "r32Left", home: { type: "group", group: "L", position: 1 }, away: { type: "group", group: "J", position: 3 } }, // Congo DR
 
-  // --- ROUND OF 32: RIGHT BRANCH (Matches 81-88) ---
-  { matchNumber: 81, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "D", position: 1 }, away: { type: "third_place", groups: ["B", "E", "F", "I", "J"] } },
-  { matchNumber: 82, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "G", position: 1 }, away: { type: "third_place", groups: ["A", "E", "H", "I", "J"] } },
-  { matchNumber: 83, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "K", position: 2 }, away: { type: "group", group: "L", position: 2 } },
-  { matchNumber: 84, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "H", position: 1 }, away: { type: "group", group: "J", position: 2 } },
-  { matchNumber: 85, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "B", position: 1 }, away: { type: "third_place", groups: ["E", "F", "G", "I", "J"] } },
-  { matchNumber: 86, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "J", position: 1 }, away: { type: "group", group: "H", position: 2 } },
-  { matchNumber: 87, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "K", position: 1 }, away: { type: "third_place", groups: ["D", "E", "I", "J", "L"] } },
-  { matchNumber: 88, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "D", position: 2 }, away: { type: "group", group: "G", position: 2 } },
+// --- ROUND OF 32: RIGHT BRANCH ---
+{ matchNumber: 81, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "D", position: 1 }, away: { type: "group", group: "K", position: 3 } }, // Bosnia-Herzegovina
+{ matchNumber: 82, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "G", position: 1 }, away: { type: "group", group: "B", position: 3 } }, // Senegal
+{ matchNumber: 83, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "K", position: 2 }, away: { type: "group", group: "L", position: 2 } },
+{ matchNumber: 84, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "H", position: 1 }, away: { type: "group", group: "J", position: 2 } },
+{ matchNumber: 85, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "B", position: 1 }, away: { type: "group", group: "A", position: 3 } }, // Algeria
+{ matchNumber: 86, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "J", position: 1 }, away: { type: "group", group: "H", position: 2 } },
+{ matchNumber: 87, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "K", position: 1 }, away: { type: "group", group: "I", position: 3 } }, // Ghana
+{ matchNumber: 88, stage: "R32", side: "right", containerId: "r32Right", home: { type: "group", group: "D", position: 2 }, away: { type: "group", group: "G", position: 2 } },
 
   // --- ROUND OF 16: LEFT (Matches 89-92) ---
   { matchNumber: 89, stage: "R16", side: "left", containerId: "r16Left", home: { type: "winner", matchNumber: 74 }, away: { type: "winner", matchNumber: 77 } },
