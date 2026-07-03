@@ -8,6 +8,159 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* --- Bracket-specific styles (new) --- */
+    .bracket-tree-outer-wrapper {
+      overflow-x: auto;
+      padding-bottom: 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #unifiedBracketTree {
+      --bracket-height: 2240px; /* shared by every column so parents stay centered on children */
+      position: relative;
+      display: flex;
+      gap: 60px;
+      padding: 30px;
+      min-width: 2300px;
+    }
+
+    #connectorSvg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .bracket-connector {
+      fill: none;
+      stroke: rgba(16, 185, 129, 0.35);
+      stroke-width: 2;
+    }
+
+    .bracket-connector-bronze {
+      stroke: rgba(205, 127, 50, 0.45);
+      stroke-dasharray: 4 4;
+    }
+
+    .bracket-column {
+      position: relative;
+      z-index: 1;
+      width: 240px;
+      flex-shrink: 0;
+    }
+
+    .bracket-column h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+      margin: 0 0 20px 0;
+    }
+
+    .bracket-column.gf-column h3 {
+      text-align: center;
+      color: #10b981;
+      border-bottom-color: #10b981;
+    }
+
+    .bracket-column.bronze-column h3 {
+      text-align: center;
+      color: #cd7f32;
+      border-bottom-color: #cd7f32;
+    }
+
+    .bracket-column.bronze-column .bracket-card-node {
+      border-color: rgba(205, 127, 50, 0.5);
+      background: rgba(205, 127, 50, 0.06);
+    }
+
+    .bracket-column-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      height: var(--bracket-height);
+    }
+
+    .bracket-card-node {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      min-height: 92px;
+      box-sizing: border-box;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .bracket-column.gf-column .bracket-card-node {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .card-head {
+      font-size: 10px;
+      opacity: 0.5;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .card-stage {
+      color: #10b981;
+      font-weight: 600;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-row.team-winner {
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    .team-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 150px;
+    }
+
+    .team-meta {
+      opacity: 0.4;
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    .score-row {
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      opacity: 0.85;
+      padding: 3px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin: 3px 0;
+    }
+  </style>
 </head>
 <body class="bracket-page">
   <div class="bg-orb bg-orb-left"></div>
@@ -19,7 +172,7 @@
         <p class="eyebrow">FIFA World Cup 2026</p>
         <h1>Cascading Tournament Bracket</h1>
         <p class="hero-copy">
-          Live group standings map directly into the bracket tree. Preceding match winners advance dynamically toward the Grand Final.
+          Live group standings map directly into the bracket tree. Match winners and predicted scorelines advance dynamically toward the Grand Final.
         </p>
         <div class="hero-actions">
           <a class="page-switch" href="index.html">Back to standings</a>
@@ -32,54 +185,39 @@
       <h2 id="statusText" style="font-size: 14px; font-weight: 500; margin: 0; opacity: 0.8;">Loading dynamic tournament nodes…</h2>
     </section>
 
-    <div class="bracket-tree-outer-wrapper" style="overflow-x: auto; padding-bottom: 20px; border-radius: 12px; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05);">
-      <div id="unifiedBracketTree" style="display: flex; gap: 20px; padding: 30px; min-width: 2400px; align-items: stretch;">
-        
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px;">Round of 32 (Left)</h3>
-          <div id="r32Left" style="display: flex; flex-direction: column; gap: 20px; justify-content: space-between; height: 100%;"></div>
+    <div class="bracket-tree-outer-wrapper">
+      <div id="unifiedBracketTree">
+        <svg id="connectorSvg"></svg>
+
+        <div class="bracket-column">
+          <h3>Round of 32</h3>
+          <div id="col-r32" class="bracket-column-inner"></div>
         </div>
 
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px;">Round of 16 (Left)</h3>
-          <div id="r16Left" style="display: flex; flex-direction: column; gap: 20px; justify-content: center; height: 100%;"></div>
+        <div class="bracket-column">
+          <h3>Round of 16</h3>
+          <div id="col-r16" class="bracket-column-inner"></div>
         </div>
 
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px;">Quarter-Finals (Left)</h3>
-          <div id="qfLeft" style="display: flex; flex-direction: column; gap: 20px; justify-content: center; height: 100%;"></div>
+        <div class="bracket-column">
+          <h3>Quarter-Finals</h3>
+          <div id="col-qf" class="bracket-column-inner"></div>
         </div>
 
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px;">Semi-Finals (Left)</h3>
-          <div id="sfLeft" style="display: flex; flex-direction: column; gap: 20px; justify-content: center; height: 100%;"></div>
+        <div class="bracket-column">
+          <h3>Semi-Finals</h3>
+          <div id="col-sf" class="bracket-column-inner"></div>
         </div>
 
-        <div class="bracket-column" style="width: 280px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid #10b981; padding-bottom:6px; text-align: center; color: #10b981;">Grand Final</h3>
-          <div id="gfCenter" style="display: flex; flex-direction: column; justify-content: center; height: 100%;"></div>
+        <div class="bracket-column gf-column">
+          <h3>Grand Final</h3>
+          <div id="col-gf" class="bracket-column-inner"></div>
         </div>
 
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px; text-align: right;">Semi-Finals (Right)</h3>
-          <div id="sfRight" style="display: flex; flex-direction: column; gap: 20px; justify-content: center; height: 100%;"></div>
+        <div class="bracket-column bronze-column">
+          <h3>3rd Place</h3>
+          <div id="col-bronze" class="bracket-column-inner"></div>
         </div>
-
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px; text-align: right;">Quarter-Finals (Right)</h3>
-          <div id="qfRight" style="display: flex; flex-direction: column; gap: 20px; justify-content: center; height: 100%;"></div>
-        </div>
-
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px; text-align: right;">Round of 16 (Right)</h3>
-          <div id="r16Right" style="display: flex; flex-direction: column; gap: 20px; justify-content: center; height: 100%;"></div>
-        </div>
-
-        <div class="bracket-column" style="width: 260px; display: flex; flex-direction: column; gap: 20px;">
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:14px; border-bottom:2px solid rgba(255,255,255,0.08); padding-bottom:6px; text-align: right;">Round of 32 (Right)</h3>
-          <div id="r32Right" style="display: flex; flex-direction: column; gap: 20px; justify-content: space-between; height: 100%;"></div>
-        </div>
-
       </div>
     </div>
   </main>
