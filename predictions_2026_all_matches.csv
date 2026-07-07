@@ -7,14 +7,14 @@ date,home_team,away_team,elo_home,elo_away,p_home_win,p_draw,p_away_win,pred_sco
 2026-06-13,Brazil,Morocco,2070.0,1990.0,0.51,0.276,0.214,1.51,1.2,home_win,1-1,draw,False
 2026-06-13,Haiti,Scotland,1707.0,1848.0,0.24,0.244,0.516,1.12,1.56,away_win,0-1,away_win,True
 2026-06-13,Australia,Turkey,1904.0,1974.0,0.309,0.214,0.477,1.26,1.51,away_win,2-0,home_win,False
-2026-06-14,Sweden,Tunisia,1766.0,1733.0,0.427,0.205,0.368,1.47,1.29,home_win,5-1,home_win,True
 2026-06-14,Netherlands,Japan,2012.0,1995.0,0.401,0.267,0.332,1.4,1.19,home_win,2-2,draw,False
 2026-06-14,Germany,Curaçao,2007.0,1606.0,0.798,0.099,0.103,2.83,0.71,home_win,7-1,home_win,True
 2026-06-14,Ivory Coast,Ecuador,1812.0,2029.0,0.17,0.247,0.584,0.98,1.48,away_win,1-0,home_win,False
+2026-06-14,Sweden,Tunisia,1766.0,1733.0,0.427,0.205,0.368,1.47,1.29,home_win,5-1,home_win,True
+2026-06-15,Saudi Arabia,Uruguay,1695.0,1977.0,0.103,0.155,0.743,0.89,1.7,away_win,1-1,draw,False
+2026-06-15,Spain,Cape Verde,2222.0,1644.0,0.847,0.072,0.081,3.45,0.51,home_win,0-0,draw,False
 2026-06-15,Belgium,Egypt,1962.0,1813.0,0.563,0.209,0.228,1.99,0.89,home_win,1-1,draw,False
 2026-06-15,Iran,New Zealand,1905.0,1735.0,0.627,0.226,0.147,1.96,0.79,home_win,2-2,draw,False
-2026-06-15,Spain,Cape Verde,2222.0,1644.0,0.847,0.072,0.081,3.45,0.51,home_win,0-0,draw,False
-2026-06-15,Saudi Arabia,Uruguay,1695.0,1977.0,0.103,0.155,0.743,0.89,1.7,away_win,1-1,draw,False
 2026-06-16,France,Senegal,2130.0,1916.0,0.664,0.186,0.15,1.97,0.89,home_win,3-1,home_win,True
 2026-06-16,Iraq,Norway,1739.0,1973.0,0.171,0.194,0.635,0.92,2.04,away_win,1-4,away_win,True
 2026-06-16,Argentina,Algeria,2192.0,1890.0,0.716,0.191,0.092,2.04,0.78,home_win,3-0,home_win,True
@@ -23,76 +23,77 @@ date,home_team,away_team,elo_home,elo_away,p_home_win,p_draw,p_away_win,pred_sco
 2026-06-17,England,Croatia,2094.0,1968.0,0.506,0.268,0.225,1.77,0.94,home_win,4-2,home_win,True
 2026-06-17,Uzbekistan,Colombia,1826.0,2066.0,0.197,0.194,0.609,0.97,1.86,away_win,1-3,away_win,True
 2026-06-17,Portugal,DR Congo,2049.0,1765.0,0.72,0.181,0.099,2.05,0.76,home_win,1-1,draw,False
+2026-06-18,Canada,Qatar,1901.0,1568.0,0.812,0.133,0.056,2.4,0.5,home_win,6-0,home_win,True
+2026-06-18,Switzerland,Bosnia and Herzegovina,1952.0,1637.0,0.769,0.133,0.098,2.21,0.81,home_win,4-1,home_win,True
 2026-06-18,Czech Republic,South Africa,1802.0,1668.0,0.545,0.24,0.215,1.74,0.98,home_win,1-1,draw,False
 2026-06-18,Mexico,South Korea,1981.0,1882.0,0.668,0.2,0.133,1.79,0.76,home_win,1-0,home_win,True
-2026-06-18,Switzerland,Bosnia and Herzegovina,1952.0,1637.0,0.769,0.133,0.098,2.21,0.81,home_win,4-1,home_win,True
-2026-06-18,Canada,Qatar,1901.0,1568.0,0.812,0.133,0.056,2.4,0.5,home_win,6-0,home_win,True
 2026-06-19,Scotland,Morocco,1848.0,1990.0,0.26,0.295,0.445,1.07,1.59,away_win,0-1,away_win,True
 2026-06-19,Brazil,Haiti,2070.0,1707.0,0.78,0.13,0.089,2.44,0.74,home_win,3-0,home_win,True
 2026-06-19,United States,Australia,1829.0,1904.0,0.445,0.219,0.336,1.41,1.15,home_win,2-0,home_win,True
 2026-06-19,Turkey,Paraguay,1974.0,1920.0,0.492,0.223,0.285,1.63,1.11,home_win,0-1,away_win,False
 2026-06-20,Tunisia,Japan,1733.0,1995.0,0.122,0.145,0.733,0.88,1.91,away_win,0-4,away_win,True
-2026-06-20,Netherlands,Sweden,2012.0,1766.0,0.703,0.166,0.131,2.37,0.81,home_win,5-1,home_win,True
-2026-06-20,Ecuador,Curaçao,2029.0,1606.0,0.782,0.132,0.087,2.41,0.66,home_win,0-0,draw,False
 2026-06-20,Germany,Ivory Coast,2007.0,1812.0,0.623,0.196,0.181,1.96,0.94,home_win,2-1,home_win,True
+2026-06-20,Ecuador,Curaçao,2029.0,1606.0,0.782,0.132,0.087,2.41,0.66,home_win,0-0,draw,False
+2026-06-20,Netherlands,Sweden,2012.0,1766.0,0.703,0.166,0.131,2.37,0.81,home_win,5-1,home_win,True
 2026-06-21,Belgium,Iran,1962.0,1905.0,0.482,0.209,0.308,1.76,1.07,home_win,0-0,draw,False
 2026-06-21,New Zealand,Egypt,1735.0,1813.0,0.277,0.206,0.516,1.04,1.45,away_win,1-3,away_win,True
 2026-06-21,Spain,Saudi Arabia,2222.0,1695.0,0.81,0.094,0.096,3.28,0.51,home_win,4-0,home_win,True
 2026-06-21,Uruguay,Cape Verde,1977.0,1644.0,0.77,0.144,0.086,2.03,0.76,home_win,2-2,draw,False
-2026-06-22,France,Iraq,2130.0,1739.0,0.81,0.115,0.074,2.52,0.65,home_win,3-0,home_win,True
-2026-06-22,Norway,Senegal,1973.0,1916.0,0.482,0.216,0.303,1.72,1.08,home_win,3-2,home_win,True
 2026-06-22,Argentina,Austria,2192.0,1895.0,0.715,0.191,0.094,2.03,0.85,home_win,2-0,home_win,True
 2026-06-22,Jordan,Algeria,1777.0,1890.0,0.249,0.222,0.529,1.08,1.63,away_win,1-2,away_win,True
-2026-06-23,Panama,Croatia,1856.0,1968.0,0.27,0.208,0.522,1.21,1.6,away_win,0-1,away_win,True
+2026-06-22,France,Iraq,2130.0,1739.0,0.81,0.115,0.074,2.52,0.65,home_win,3-0,home_win,True
+2026-06-22,Norway,Senegal,1973.0,1916.0,0.482,0.216,0.303,1.72,1.08,home_win,3-2,home_win,True
 2026-06-23,England,Ghana,2094.0,1614.0,0.754,0.137,0.109,2.99,0.52,home_win,0-0,draw,False
-2026-06-23,Colombia,DR Congo,2066.0,1765.0,0.726,0.171,0.103,2.07,0.75,home_win,1-0,home_win,True
+2026-06-23,Panama,Croatia,1856.0,1968.0,0.27,0.208,0.522,1.21,1.6,away_win,0-1,away_win,True
 2026-06-23,Portugal,Uzbekistan,2049.0,1826.0,0.663,0.19,0.148,2.02,0.86,home_win,5-0,home_win,True
+2026-06-23,Colombia,DR Congo,2066.0,1765.0,0.726,0.171,0.103,2.07,0.75,home_win,1-0,home_win,True
+2026-06-24,Morocco,Haiti,1990.0,1707.0,0.734,0.176,0.089,2.12,0.73,home_win,4-2,home_win,True
+2026-06-24,Scotland,Brazil,1848.0,2070.0,0.186,0.184,0.63,1.1,1.85,away_win,0-3,away_win,True
+2026-06-24,Bosnia and Herzegovina,Qatar,1637.0,1568.0,0.467,0.276,0.257,1.69,0.97,home_win,3-1,home_win,True
 2026-06-24,Mexico,Czech Republic,1981.0,1802.0,0.738,0.17,0.091,1.89,0.76,home_win,3-0,home_win,True
 2026-06-24,South Africa,South Korea,1668.0,1882.0,0.174,0.22,0.606,1.05,1.59,away_win,1-0,home_win,False
 2026-06-24,Canada,Switzerland,1901.0,1952.0,0.485,0.265,0.25,1.3,1.03,home_win,1-2,away_win,False
-2026-06-24,Bosnia and Herzegovina,Qatar,1637.0,1568.0,0.467,0.276,0.257,1.69,0.97,home_win,3-1,home_win,True
-2026-06-24,Scotland,Brazil,1848.0,2070.0,0.186,0.184,0.63,1.1,1.85,away_win,0-3,away_win,True
-2026-06-24,Morocco,Haiti,1990.0,1707.0,0.734,0.176,0.089,2.12,0.73,home_win,4-2,home_win,True
-2026-06-25,Tunisia,Netherlands,1733.0,2012.0,0.112,0.142,0.746,0.88,2.03,away_win,1-3,away_win,True
-2026-06-25,Japan,Sweden,1995.0,1766.0,0.683,0.196,0.121,2.23,0.8,home_win,1-1,draw,False
-2026-06-25,Ecuador,Germany,2029.0,2007.0,0.414,0.262,0.324,1.3,1.28,home_win,2-1,home_win,True
-2026-06-25,Paraguay,Australia,1920.0,1904.0,0.401,0.276,0.323,1.33,1.13,home_win,0-0,draw,False
 2026-06-25,United States,Turkey,1829.0,1974.0,0.375,0.191,0.434,1.35,1.49,away_win,2-3,away_win,True
+2026-06-25,Paraguay,Australia,1920.0,1904.0,0.401,0.276,0.323,1.33,1.13,home_win,0-0,draw,False
 2026-06-25,Curaçao,Ivory Coast,1606.0,1812.0,0.17,0.213,0.617,1.04,1.77,away_win,0-2,away_win,True
-2026-06-26,Egypt,Iran,1813.0,1905.0,0.277,0.27,0.454,1.1,1.3,away_win,1-1,draw,False
-2026-06-26,New Zealand,Belgium,1735.0,1962.0,0.16,0.164,0.676,0.85,2.49,away_win,1-5,away_win,True
-2026-06-26,Cape Verde,Saudi Arabia,1644.0,1695.0,0.321,0.257,0.422,1.34,1.26,away_win,0-0,draw,False
-2026-06-26,Uruguay,Spain,1977.0,2222.0,0.164,0.197,0.639,0.84,1.96,away_win,0-1,away_win,True
-2026-06-26,Norway,France,1973.0,2130.0,0.265,0.214,0.52,1.3,1.64,away_win,1-4,away_win,True
+2026-06-25,Ecuador,Germany,2029.0,2007.0,0.414,0.262,0.324,1.3,1.28,home_win,2-1,home_win,True
+2026-06-25,Japan,Sweden,1995.0,1766.0,0.683,0.196,0.121,2.23,0.8,home_win,1-1,draw,False
+2026-06-25,Tunisia,Netherlands,1733.0,2012.0,0.112,0.142,0.746,0.88,2.03,away_win,1-3,away_win,True
 2026-06-26,Senegal,Iraq,1916.0,1739.0,0.616,0.214,0.17,1.72,0.87,home_win,5-0,home_win,True
-2026-06-27,Croatia,Ghana,1968.0,1614.0,0.76,0.156,0.084,2.39,0.7,home_win,2-1,home_win,True
-2026-06-27,Panama,England,1856.0,2094.0,0.165,0.24,0.594,0.9,2.04,away_win,0-2,away_win,True
-2026-06-27,DR Congo,Uzbekistan,1765.0,1826.0,0.312,0.276,0.412,1.17,1.18,away_win,3-1,home_win,False
-2026-06-27,Jordan,Argentina,1777.0,2192.0,0.079,0.146,0.776,0.72,2.59,away_win,1-3,away_win,True
+2026-06-26,Norway,France,1973.0,2130.0,0.265,0.214,0.52,1.3,1.64,away_win,1-4,away_win,True
+2026-06-26,Uruguay,Spain,1977.0,2222.0,0.164,0.197,0.639,0.84,1.96,away_win,0-1,away_win,True
+2026-06-26,New Zealand,Belgium,1735.0,1962.0,0.16,0.164,0.676,0.85,2.49,away_win,1-5,away_win,True
+2026-06-26,Egypt,Iran,1813.0,1905.0,0.277,0.27,0.454,1.1,1.3,away_win,1-1,draw,False
+2026-06-26,Cape Verde,Saudi Arabia,1644.0,1695.0,0.321,0.257,0.422,1.34,1.26,away_win,0-0,draw,False
 2026-06-27,Algeria,Austria,1890.0,1895.0,0.351,0.289,0.36,1.31,1.29,away_win,3-3,draw,False
+2026-06-27,Jordan,Argentina,1777.0,2192.0,0.079,0.146,0.776,0.72,2.59,away_win,1-3,away_win,True
 2026-06-27,Colombia,Portugal,2066.0,2049.0,0.42,0.223,0.357,1.53,1.36,home_win,0-0,draw,False
+2026-06-27,DR Congo,Uzbekistan,1765.0,1826.0,0.312,0.276,0.412,1.17,1.18,away_win,3-1,home_win,False
+2026-06-27,Panama,England,1856.0,2094.0,0.165,0.24,0.594,0.9,2.04,away_win,0-2,away_win,True
+2026-06-27,Croatia,Ghana,1968.0,1614.0,0.76,0.156,0.084,2.39,0.7,home_win,2-1,home_win,True
 2026-06-28,South Africa,Canada,1668.0,1901.0,0.154,0.257,0.589,0.9,1.54,away_win,0-1,away_win,True
+2026-06-29,Netherlands,Morocco,2012.0,1990.0,0.424,0.303,0.273,1.35,1.24,home_win,1-1,draw,False
 2026-06-29,Brazil,Japan,2070.0,1995.0,0.498,0.236,0.266,1.57,1.16,home_win,2-1,home_win,True
 2026-06-29,Germany,Paraguay,2007.0,1920.0,0.535,0.217,0.248,1.76,0.98,home_win,1-1,draw,False
-2026-06-29,Netherlands,Morocco,2012.0,1990.0,0.424,0.303,0.273,1.35,1.24,home_win,1-1,draw,False
 2026-06-30,Ivory Coast,Norway,1812.0,1973.0,0.23,0.207,0.563,1.11,1.8,away_win,1-2,away_win,True
 2026-06-30,France,Sweden,2130.0,1766.0,0.806,0.115,0.078,2.86,0.7,home_win,3-0,home_win,True
 2026-06-30,Mexico,Ecuador,1981.0,2029.0,0.471,0.295,0.234,1.32,0.89,home_win,2-0,home_win,True
+2026-07-01,England,DR Congo,2094.0,1765.0,0.735,0.179,0.086,2.13,0.64,home_win,2-1,home_win,True
 2026-07-01,Belgium,Senegal,1962.0,1916.0,0.475,0.215,0.31,1.82,1.07,home_win,3-2,home_win,True
 2026-07-01,United States,Bosnia and Herzegovina,1829.0,1637.0,0.759,0.139,0.102,2.0,0.88,home_win,2-0,home_win,True
-2026-07-01,England,DR Congo,2094.0,1765.0,0.735,0.179,0.086,2.13,0.64,home_win,2-1,home_win,True
-2026-07-02,Spain,Austria,2222.0,1895.0,0.747,0.161,0.092,2.19,0.83,home_win,3-0,home_win,True
 2026-07-02,Portugal,Croatia,2049.0,1968.0,0.527,0.213,0.26,1.7,1.11,home_win,2-1,home_win,True
+2026-07-02,Spain,Austria,2222.0,1895.0,0.747,0.161,0.092,2.19,0.83,home_win,3-0,home_win,True
 2026-07-02,Switzerland,Algeria,1952.0,1890.0,0.443,0.271,0.286,1.44,1.16,home_win,2-0,home_win,True
+2026-07-03,Colombia,Ghana,2066.0,1614.0,0.775,0.104,0.121,2.92,0.61,home_win,1-0,home_win,True
 2026-07-03,Australia,Egypt,1904.0,1813.0,0.488,0.258,0.254,1.39,1.02,home_win,1-1,draw,False
 2026-07-03,Argentina,Cape Verde,2192.0,1644.0,0.815,0.099,0.086,3.2,0.52,home_win,3-2,home_win,True
-2026-07-03,Colombia,Ghana,2066.0,1614.0,0.775,0.104,0.121,2.92,0.61,home_win,1-0,home_win,True
 2026-07-04,Canada,Morocco,1901.0,1990.0,0.333,0.293,0.374,1.02,1.35,away_win,0-3,away_win,True
 2026-07-04,Paraguay,France,1920.0,2130.0,0.184,0.21,0.606,0.97,1.82,away_win,0-1,away_win,True
-2026-07-05,Mexico,England,1981.0,2094.0,0.4,0.341,0.259,1.16,1.16,home_win,,,
-2026-07-05,Brazil,Norway,2070.0,1973.0,0.519,0.199,0.282,1.67,1.33,home_win,,,
-2026-07-06,Argentina,Egypt,2192.0,1813.0,0.774,0.152,0.074,2.33,0.62,home_win,,,
-2026-07-06,Switzerland,Colombia,1952.0,2066.0,0.282,0.214,0.504,1.26,1.55,away_win,,,
-2026-07-06,Portugal,Spain,2049.0,2222.0,0.215,0.243,0.542,1.11,1.78,away_win,,,
+2026-07-05,Mexico,England,1981.0,2094.0,0.4,0.341,0.259,1.16,1.16,home_win,2-3,away_win,False
+2026-07-05,Brazil,Norway,2070.0,1973.0,0.519,0.199,0.282,1.67,1.33,home_win,1-2,away_win,False
 2026-07-06,United States,Belgium,1829.0,1962.0,0.331,0.202,0.467,1.23,1.74,away_win,,,
+2026-07-06,Argentina,Egypt,2192.0,1813.0,0.774,0.152,0.074,2.33,0.62,home_win,,,
+2026-07-06,Portugal,Spain,2049.0,2222.0,0.215,0.243,0.542,1.11,1.78,away_win,,,
+2026-07-06,Switzerland,Colombia,1952.0,2066.0,0.282,0.214,0.504,1.26,1.55,away_win,,,
 2026-07-09,France,Morocco,2130.0,1990.0,0.527,0.292,0.182,1.63,1.07,home_win,,,
+2026-07-11,Norway,England,1973.0,2094.0,0.265,0.313,0.422,1.22,1.54,away_win,,,
